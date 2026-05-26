@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive MSc Cosmology Study Guide — covering Olbers' Paradox, Hubble's Law, Big Bang, Robertson-Walker Metric, Friedmann Equations, CMBR, Inflation and more.">
+  <title>Cosmology Study Guide — MSc Physics</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+
+<!-- Starfield Background -->
+<canvas id="starfield"></canvas>
+
+<!-- Mobile Menu Toggle -->
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+<div class="sidebar-overlay"></div>
+
+<!-- ============ SIDEBAR ============ -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>🌌 Cosmology Guide</h2>
+    <p>MSc Physics — Exam Prep</p>
+  </div>
+
+  <div class="progress-bar-container">
+    <div class="progress-label">
+      <span>Reading Progress</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <ul class="nav-list">
+    <li class="nav-group-label">Part I — Foundations</li>
+    <li class="nav-item"><a href="#intro"><span class="nav-num">1</span>Introduction</a></li>
+    <li class="nav-item"><a href="#olbers"><span class="nav-num">2</span>Olbers' Paradox</a></li>
+    <li class="nav-item"><a href="#hubble"><span class="nav-num">3</span>Hubble's Law</a></li>
+    <li class="nav-item"><a href="#bigbang"><span class="nav-num">4</span>Big Bang Theory</a></li>
+
+    <li class="nav-group-label">Part II — Mathematical Framework</li>
+    <li class="nav-item"><a href="#redshift"><span class="nav-num">5</span>Redshift & Scale Factor</a></li>
+    <li class="nav-item"><a href="#cosmoprinciple"><span class="nav-num">6</span>Cosmological Principle</a></li>
+    <li class="nav-item"><a href="#rwmetric"><span class="nav-num">7</span>Robertson-Walker Metric</a></li>
+
+    <li class="nav-group-label">Part III — Dynamics & Solutions</li>
+    <li class="nav-item"><a href="#friedmann"><span class="nav-num">8</span>Friedmann Equations</a></li>
+    <li class="nav-item"><a href="#solutions"><span class="nav-num">9</span>Solutions (ω = −1, 0, ⅓)</a></li>
+    <li class="nav-item"><a href="#geometry"><span class="nav-num">10</span>Closed, Open & Flat</a></li>
+
+    <li class="nav-group-label">Part IV — Observations & Modern</li>
+    <li class="nav-item"><a href="#cmbr"><span class="nav-num">11</span>CMBR</a></li>
+    <li class="nav-item"><a href="#problems"><span class="nav-num">12</span>Problems & Inflation</a></li>
+  </ul>
+</nav>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div class="main-content">
+
+  <!-- ---- HERO ---- -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🔭 MSc Physics — Exam Revision</div>
+      <h1>The Universe,<br><span>Explained.</span></h1>
+      <p class="hero-subtitle">
+        A comprehensive, visual study guide covering your entire cosmology syllabus — from Olbers' Paradox to Inflation. 
+        Every equation derived, every concept explained with intuition.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">12</span>
+          <span class="hero-stat-label">Topics Covered</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">15</span>
+          <span class="hero-stat-label">Lecture Equivalents</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">∞</span>
+          <span class="hero-stat-label">Universe Scale</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TOPIC 1: INTRODUCTION ==================== -->
+  <section class="topic-section" id="intro">
+    <div class="section-label"><span class="label-line"></span> Topic 01</div>
+    <h2 class="section-title">Introduction to Cosmology</h2>
+    <p class="section-subtitle">
+      Cosmology is the scientific study of the origin, evolution, large-scale structure, and ultimate fate of the entire universe. 
+      It sits at the intersection of physics, astronomy, and philosophy.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🌍</span> What is Cosmology?</h3>
+      <p>
+        <strong>Cosmology</strong> (from Greek <em>kosmos</em> = world, <em>logos</em> = study) is the branch of physics and astrophysics 
+        that deals with the universe as a whole — its birth, evolution, structure, and destiny.
+      </p>
+      <p>Unlike astronomy (which studies individual objects like stars and galaxies), cosmology asks the <strong>biggest questions</strong>:</p>
+      <ul>
+        <li>How did the universe begin?</li>
+        <li>What is the geometry of space?</li>
+        <li>What is the universe made of?</li>
+        <li>How will the universe end?</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🧪</span> Key Assumptions</h3>
+      <p>Modern physical cosmology rests on two foundational pillars:</p>
+      <ul>
+        <li><strong>General Relativity (GR):</strong> Gravity is the dominant force on cosmological scales. Einstein's field equations \( G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu} \) govern the dynamics of spacetime.</li>
+        <li><strong>Cosmological Principle:</strong> On sufficiently large scales (≥ 100 Mpc), the universe is <strong>homogeneous</strong> (same everywhere) and <strong>isotropic</strong> (same in all directions).</li>
+      </ul>
+    </div>
+
+    <div class="card-grid">
+      <div class="mini-card">
+        <div class="mc-icon">📏</div>
+        <h4>Observable Universe</h4>
+        <p>Radius ≈ 46.5 billion light-years (comoving). Contains ~2 trillion galaxies. The total universe may be far larger — or even infinite.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">⏳</div>
+        <h4>Age of the Universe</h4>
+        <p>13.787 ± 0.020 billion years (Planck 2018). Determined from CMB measurements, expansion rate, and nucleosynthesis.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mc-icon">🧩</div>
+        <h4>Composition</h4>
+        <p>~68% Dark Energy, ~27% Dark Matter, ~5% Ordinary (baryonic) matter. We only directly "see" ~5% of the universe!</p>
+      </div>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        Many exam questions start with: <em>"State the cosmological principle and explain its significance."</em> 
+        Always mention both homogeneity AND isotropy, and note that this holds on scales ≥ 100 Mpc.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 2: OLBERS' PARADOX ==================== -->
+  <section class="topic-section" id="olbers">
+    <div class="section-label"><span class="label-line"></span> Topic 02</div>
+    <h2 class="section-title">Olbers' Paradox</h2>
+    <p class="section-subtitle">
+      Why is the night sky dark? If the universe were infinite, eternal, and static, the sky should be blindingly bright in every direction.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🌑</span> The Paradox</h3>
+      <p>
+        <strong>Heinrich Olbers (1823)</strong> posed a deceptively simple question: 
+        <em>"If the universe is infinite, static, and eternal, with stars uniformly distributed, then every line of sight should eventually end on the surface of a star — making the night sky as bright as the surface of a typical star."</em>
+      </p>
+      <p>Here's the mathematical argument:</p>
+      <ul>
+        <li>Consider a thin spherical shell at distance \(r\) with thickness \(dr\).</li>
+        <li>Volume of the shell: \(dV = 4\pi r^2 \, dr\)</li>
+        <li>Number of stars in the shell (with number density \(n\)): \(dN = n \cdot 4\pi r^2 \, dr\)</li>
+        <li>Each star has luminosity \(L\). Flux from one star at distance \(r\): \(f = \frac{L}{4\pi r^2}\)</li>
+        <li>Total flux from the shell: \(dF = dN \times f = n \cdot 4\pi r^2 \, dr \times \frac{L}{4\pi r^2} = nL \, dr\)</li>
+      </ul>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">The Key Result</div>
+      $$ F_{\text{total}} = \int_0^{\infty} nL \, dr = nL \int_0^{\infty} dr = \infty $$
+      <p>
+        The total flux diverges! The \(r^2\) increase in number of stars exactly cancels the \(1/r^2\) decrease in brightness. 
+        Every shell contributes equally, and with infinitely many shells, the sky should be infinitely bright.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">✅</span> Resolution</h3>
+      <p>The resolution comes from abandoning the assumptions. The real universe is <strong>neither static, nor infinitely old</strong>:</p>
+      <ul>
+        <li><strong>Finite age:</strong> The universe is ~13.8 billion years old. Light from stars beyond the cosmic horizon (~46.5 Gly comoving) has not had time to reach us. We can only see a finite number of stars.</li>
+        <li><strong>Expansion:</strong> The universe is expanding (Hubble's Law). Light from distant galaxies is <strong>redshifted</strong>, reducing its energy. Very distant sources are redshifted into invisibility.</li>
+        <li><strong>Finite stellar lifetimes:</strong> Stars don't shine forever. They have finite lifetimes, so an eternal universe would still have a finite number of shining stars at any given time.</li>
+      </ul>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Physical Intuition</div>
+      <p>
+        Think of it this way: you're standing in a dense forest. If the forest were truly infinite, every line of sight would hit a tree trunk — you'd see nothing but bark in every direction. 
+        But if the forest is finite (or if you can only see to a certain distance because of fog), you'd see dark gaps between the trees. 
+        The dark night sky tells us the universe has a <strong>finite past</strong>.
+      </p>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        In your exam, clearly state the three assumptions (infinite, static, eternal), show the flux integral diverges, 
+        and then explain that the <strong>primary resolution</strong> is the finite age of the universe. Expansion (redshift) is a secondary effect.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 3: HUBBLE'S LAW ==================== -->
+  <section class="topic-section" id="hubble">
+    <div class="section-label"><span class="label-line"></span> Topic 03</div>
+    <h2 class="section-title">Hubble's Law & the Expanding Universe</h2>
+    <p class="section-subtitle">
+      Edwin Hubble's 1929 discovery that galaxies are receding from us — with velocity proportional to distance — 
+      revolutionized our understanding of the cosmos.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📡</span> Hubble's Observation</h3>
+      <p>
+        In 1929, Edwin Hubble measured the <strong>redshifts</strong> of nearby galaxies (using Cepheid variables as distance indicators) 
+        and found a remarkable linear relationship:
+      </p>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">Hubble's Law</div>
+      $$ v = H_0 \, d $$
+      <p>
+        where \(v\) is the recession velocity, \(d\) is the proper distance to the galaxy, and \(H_0\) is the <strong>Hubble constant</strong>.
+        Current best value: \(H_0 \approx 67.4 \pm 0.5 \; \text{km/s/Mpc}\) (Planck 2018).
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🎈</span> What Does Expansion Mean?</h3>
+      <p>
+        <strong>Crucial point:</strong> Galaxies are NOT flying apart through space like shrapnel from an explosion. 
+        Rather, <strong>space itself is expanding</strong>, carrying galaxies along with it.
+      </p>
+      <p>
+        <strong>Balloon analogy:</strong> Imagine dots painted on the surface of a balloon. As the balloon inflates, 
+        every dot moves away from every other dot — and the farther apart two dots are, the faster they separate. 
+        There is no "centre" of expansion on the surface.
+      </p>
+      <ul>
+        <li>Every galaxy sees all other galaxies receding → no preferred centre.</li>
+        <li>Nearby galaxies recede slowly; distant ones recede fast.</li>
+        <li>Galaxies within gravitationally bound groups (like our Local Group) do NOT separate — gravity overcomes expansion locally.</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="content-card">
+        <h3><span class="card-icon">⏱️</span> Hubble Time</h3>
+        <p>A rough estimate of the age of the universe:</p>
+        $$ t_H = \frac{1}{H_0} \approx \frac{1}{67.4 \; \text{km/s/Mpc}} \approx 14.5 \; \text{Gyr} $$
+        <p>This would be the exact age only if expansion rate were constant (which it isn't).</p>
+      </div>
+      <div class="content-card">
+        <h3><span class="card-icon">📐</span> Hubble Radius</h3>
+        <p>The distance at which recession velocity equals the speed of light:</p>
+        $$ d_H = \frac{c}{H_0} \approx 4450 \; \text{Mpc} \approx 14.5 \; \text{Gly} $$
+        <p>Beyond this, galaxies recede faster than \(c\) — this is allowed because it's space expanding, not motion through space.</p>
+      </div>
+    </div>
+
+    <!-- Expanding Universe Animation -->
+    <div class="animation-container">
+      <canvas id="expandingCanvas"></canvas>
+      <div class="animation-controls">
+        <button class="anim-btn active" id="expandPlay">⏸ Pause</button>
+        <button class="anim-btn" id="expandReset">↺ Reset</button>
+        <span class="anim-label">Dots = galaxies; distances grow as a(t) increases</span>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Physical Intuition</div>
+      <p>
+        <strong>Why is v > c allowed?</strong> Special relativity forbids objects from moving <em>through</em> space faster than light. 
+        But Hubble's law describes the rate at which space itself stretches. There is no speed limit on the expansion of spacetime. 
+        Distant galaxies can (and do) recede faster than \(c\), but they are not sending any information to us faster than light.
+      </p>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        Be careful to distinguish: (1) <strong>Hubble's constant</strong> \(H_0\) — the value today, and 
+        (2) <strong>Hubble parameter</strong> \(H(t) = \dot{a}/a\) — the time-dependent expansion rate. 
+        \(H_0 = H(t_0)\) is just the present-day value.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 4: BIG BANG THEORY ==================== -->
+  <section class="topic-section" id="bigbang">
+    <div class="section-label"><span class="label-line"></span> Topic 04</div>
+    <h2 class="section-title">Big Bang Theory</h2>
+    <p class="section-subtitle">
+      The universe began in an incredibly hot, dense state ~13.8 billion years ago and has been expanding and cooling ever since. 
+      Three pillars of evidence support this model.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">💥</span> The Core Idea</h3>
+      <p>
+        If the universe is expanding now, then running the clock backwards, the universe was once much smaller, 
+        hotter, and denser. Extrapolating all the way back, we reach a <strong>singularity</strong> — a point of 
+        infinite density and temperature, marking the origin of space and time.
+      </p>
+      <p><strong>Important:</strong> The Big Bang was NOT an explosion <em>in</em> space. It was the rapid expansion <em>of</em> space itself. 
+      There was no "outside" — space, time, matter, and energy all originated together.</p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🏛️</span> Three Pillars of Evidence</h3>
+      <div class="card-grid">
+        <div class="mini-card">
+          <div class="mc-icon">1️⃣</div>
+          <h4>Hubble's Law</h4>
+          <p>The expansion of the universe, with \(v = H_0 d\), implies a common origin if we extrapolate backward in time.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mc-icon">2️⃣</div>
+          <h4>CMBR</h4>
+          <p>The Cosmic Microwave Background — a thermal relic from when the universe was ~3000 K, now cooled to 2.725 K — is a direct "photograph" of the early universe.</p>
+        </div>
+        <div class="mini-card">
+          <div class="mc-icon">3️⃣</div>
+          <h4>Big Bang Nucleosynthesis</h4>
+          <p>The predicted abundance of light elements (75% H, 25% He, traces of D, Li) from the first 3 minutes matches observations precisely.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📅</span> Timeline of the Universe</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Time after Big Bang</th>
+            <th>Temperature</th>
+            <th>Event</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>\( t \sim 10^{-43} \) s</td><td>\( \sim 10^{32} \) K</td><td><strong>Planck era</strong> — quantum gravity needed; GR breaks down</td></tr>
+          <tr><td>\( t \sim 10^{-36} \) s</td><td>\( \sim 10^{28} \) K</td><td><strong>GUT era / Inflation begins</strong> — exponential expansion</td></tr>
+          <tr><td>\( t \sim 10^{-12} \) s</td><td>\( \sim 10^{15} \) K</td><td><strong>Electroweak transition</strong> — weak and EM forces separate</td></tr>
+          <tr><td>\( t \sim 10^{-6} \) s</td><td>\( \sim 10^{12} \) K</td><td><strong>Quark-hadron transition</strong> — quarks form protons & neutrons</td></tr>
+          <tr><td>\( t \sim 3 \) min</td><td>\( \sim 10^{9} \) K</td><td><strong>Nucleosynthesis</strong> — H, He, Li nuclei form</td></tr>
+          <tr><td>\( t \sim 380{,}000 \) yr</td><td>\( \sim 3000 \) K</td><td><strong>Recombination / Decoupling</strong> — atoms form, photons decouple → CMB</td></tr>
+          <tr><td>\( t \sim 10^8 \) yr</td><td>\( \sim 60 \) K</td><td><strong>First stars & galaxies</strong> — reionization</td></tr>
+          <tr><td>\( t = 13.8 \times 10^9 \) yr</td><td>\( 2.725 \) K</td><td><strong>Present day</strong> — accelerating expansion</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        The "Big Three" evidences are almost guaranteed to appear on your exam. Memorize them: 
+        (1) Hubble expansion, (2) CMB, (3) BBN abundance ratios. Also know the rough timeline — 
+        especially nucleosynthesis at ~3 min and decoupling at ~380,000 years.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 5: REDSHIFT & SCALE FACTOR ==================== -->
+  <section class="topic-section" id="redshift">
+    <div class="section-label"><span class="label-line"></span> Topic 05</div>
+    <h2 class="section-title">Cosmological Redshift & Scale Factor</h2>
+    <p class="section-subtitle">
+      The scale factor \(a(t)\) is the single most important function in cosmology — it tells us how the universe's 
+      size changes with time. Redshift is how we measure it observationally.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📏</span> The Scale Factor a(t)</h3>
+      <p>
+        The <strong>scale factor</strong> \(a(t)\) is a dimensionless function of cosmic time that describes how 
+        distances between any two comoving points change with time.
+      </p>
+      <ul>
+        <li>By convention, we normalize: \(a(t_0) = 1\) (today).</li>
+        <li>At earlier times: \(a(t) < 1\) (universe was smaller).</li>
+        <li>At the Big Bang: \(a = 0\) (singularity).</li>
+        <li><strong>Proper distance</strong> between two comoving objects: \(d_{\text{proper}}(t) = a(t) \cdot d_{\text{comoving}}\)</li>
+      </ul>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">Cosmological Redshift</div>
+      $$ 1 + z = \frac{\lambda_{\text{obs}}}{\lambda_{\text{emit}}} = \frac{a(t_0)}{a(t_{\text{emit}})} = \frac{1}{a(t_{\text{emit}})} $$
+      <p>
+        A photon emitted when the scale factor was \(a\) is observed today with its wavelength stretched by a factor \(1/a\).
+        Redshift \(z\) directly measures how much the universe has expanded since the photon was emitted.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔴</span> Understanding Redshift</h3>
+      <p>
+        Cosmological redshift is <strong>fundamentally different from the Doppler effect</strong>. In the Doppler effect, 
+        the source moves through space relative to the observer. In cosmological redshift, the source is at rest 
+        in its comoving frame — it is <em>space itself</em> that stretches, and the wavelength of light stretches with it.
+      </p>
+      <p>Example: A galaxy at \(z = 1\) means:</p>
+      <ul>
+        <li>Its light was emitted when \(a = 1/(1+1) = 0.5\) — the universe was half its current size.</li>
+        <li>All wavelengths are doubled: \(\lambda_{\text{obs}} = 2\lambda_{\text{emit}}\).</li>
+        <li>If it emitted at 500 nm (green), we observe it at 1000 nm (infrared).</li>
+      </ul>
+    </div>
+
+    <!-- Redshift Animation -->
+    <div class="animation-container">
+      <canvas id="redshiftCanvas"></canvas>
+      <div class="animation-controls">
+        <span class="anim-label">Watch: as the universe expands, the wavelength stretches → redshift increases</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="content-card">
+        <h3><span class="card-icon">📐</span> Comoving vs Proper Distance</h3>
+        <p><strong>Comoving distance</strong> \(\chi\): fixed coordinate distance that doesn't change with expansion. Like the grid coordinates on expanding graph paper.</p>
+        <p><strong>Proper distance</strong>: the actual, physical distance at time \(t\):</p>
+        $$ d_{\text{proper}}(t) = a(t) \cdot \chi $$
+      </div>
+      <div class="content-card">
+        <h3><span class="card-icon">🔗</span> Key Relationships</h3>
+        <p>The Hubble parameter connects to the scale factor:</p>
+        $$ H(t) = \frac{\dot{a}(t)}{a(t)} $$
+        <p>The recession velocity of a comoving galaxy:</p>
+        $$ v_{\text{rec}} = H(t) \cdot d_{\text{proper}}(t) $$
+        <p>This is just Hubble's law written in terms of \(H(t)\).</p>
+      </div>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        A very common exam question: <em>"A galaxy has redshift z = 2. What was the scale factor when the light was emitted?"</em>
+        Answer: \(a = 1/(1+z) = 1/3\). The universe was one-third its current size.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 6: COSMOLOGICAL PRINCIPLE ==================== -->
+  <section class="topic-section" id="cosmoprinciple">
+    <div class="section-label"><span class="label-line"></span> Topic 06</div>
+    <h2 class="section-title">Cosmological Principle — Homogeneity & Isotropy</h2>
+    <p class="section-subtitle">
+      The foundational assumption of modern cosmology: on large enough scales, 
+      the universe looks the same everywhere and in every direction.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔄</span> Two Distinct Properties</h3>
+      <div class="two-col">
+        <div>
+          <h4 style="color: var(--accent-cyan); margin-bottom: 8px;">Homogeneity</h4>
+          <p>The universe looks the same at every point in space. There is no special or preferred location. If you teleported to any other galaxy in the universe, the large-scale view would look statistically identical.</p>
+          <p><strong>Translation invariance</strong> — the laws of physics and the distribution of matter are the same everywhere.</p>
+        </div>
+        <div>
+          <h4 style="color: var(--accent-pink); margin-bottom: 8px;">Isotropy</h4>
+          <p>The universe looks the same in every direction from any given point. There is no preferred direction. Looking north, south, east, or west yields the same statistical properties.</p>
+          <p><strong>Rotational invariance</strong> — no preferred axis or orientation exists in the universe.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Important Logical Connection</div>
+      <p>
+        Isotropy at every point ⟹ Homogeneity. But isotropy at just one point does NOT imply homogeneity 
+        (you could be at the centre of a spherically symmetric universe). And homogeneity does NOT imply isotropy 
+        (a universe with a uniform magnetic field is homogeneous but not isotropic — there's a preferred direction). 
+        The Cosmological Principle requires <strong>both</strong>.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔬</span> Observational Evidence</h3>
+      <ul>
+        <li><strong>CMB isotropy:</strong> The cosmic microwave background is uniform to 1 part in 100,000 (\(\Delta T / T \sim 10^{-5}\)) after subtracting our local motion — the strongest evidence for isotropy.</li>
+        <li><strong>Galaxy surveys:</strong> Large surveys (SDSS, 2dF, DESI) show that on scales > 100 Mpc, the galaxy distribution is remarkably uniform — supporting homogeneity.</li>
+        <li><strong>X-ray background:</strong> The diffuse X-ray background is isotropic to a few percent.</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">❌</span> Perfect Cosmological Principle (Ruled Out)</h3>
+      <p>
+        The <strong>Perfect Cosmological Principle</strong> (proposed by Bondi, Gold & Hoyle, 1948) added a third requirement: 
+        the universe looks the same at all <em>times</em> as well — leading to the <strong>Steady State model</strong>. 
+        This was decisively ruled out by:
+      </p>
+      <ul>
+        <li>The discovery of the CMB (1965) — proves the universe was once much hotter.</li>
+        <li>Galaxy evolution — distant galaxies look different from nearby ones.</li>
+        <li>Quasar distribution — no quasars nearby, many at high \(z\) → universe has evolved.</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        Remember: the Cosmological Principle is an <strong>assumption</strong>, not a proven theorem. It's validated by observations 
+        but applies only on scales ≥ 100 Mpc. On smaller scales, the universe is clearly not homogeneous (galaxies, clusters, voids exist).
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 7: ROBERTSON-WALKER METRIC ==================== -->
+  <section class="topic-section" id="rwmetric">
+    <div class="section-label"><span class="label-line"></span> Topic 07</div>
+    <h2 class="section-title">The Robertson-Walker Metric</h2>
+    <p class="section-subtitle">
+      The most general spacetime metric consistent with homogeneity and isotropy. 
+      This is the mathematical backbone of cosmology — every equation we derive later starts from here.
+    </p>
+
+    <div class="equation-box">
+      <div class="eq-label">The Robertson-Walker (RW) Metric</div>
+      $$ ds^2 = -c^2 \, dt^2 + a^2(t) \left[ \frac{dr^2}{1 - kr^2} + r^2 \left( d\theta^2 + \sin^2\theta \, d\varphi^2 \right) \right] $$
+      <p>
+        where \(t\) is cosmic time, \((r, \theta, \varphi)\) are comoving coordinates, 
+        \(a(t)\) is the scale factor, and \(k\) is the curvature constant.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🧊</span> Understanding Each Part</h3>
+      <ul>
+        <li>\(-c^2 dt^2\): the time part. Cosmic time \(t\) is the proper time of a comoving observer (one who is at rest relative to the local expansion).</li>
+        <li>\(a^2(t)\): the scale factor multiplies all spatial distances — this is what changes with time and causes expansion.</li>
+        <li>\(\frac{dr^2}{1-kr^2}\): the radial part of the spatial metric, modified by curvature \(k\).</li>
+        <li>\(r^2(d\theta^2 + \sin^2\theta \, d\varphi^2)\): the standard angular part (solid angle element).</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔮</span> The Curvature Parameter k</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>k value</th><th>Geometry</th><th>Spatial Curvature</th><th>Universe Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>\(k = +1\)</td>
+            <td>Spherical</td>
+            <td>Positive curvature (like surface of a sphere)</td>
+            <td>Closed, finite volume</td>
+          </tr>
+          <tr>
+            <td>\(k = 0\)</td>
+            <td>Euclidean (flat)</td>
+            <td>Zero curvature (ordinary flat space)</td>
+            <td>Flat, infinite</td>
+          </tr>
+          <tr>
+            <td>\(k = -1\)</td>
+            <td>Hyperbolic</td>
+            <td>Negative curvature (like a saddle)</td>
+            <td>Open, infinite</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="derivation">
+      <div class="derivation-header">
+        <h4>📝 Derivation Sketch: Why This Form?</h4>
+        <span class="derivation-toggle">▼</span>
+      </div>
+      <div class="derivation-body">
+        <div class="derivation-body-inner">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <p><strong>Start with the most general metric:</strong> We need a metric that respects homogeneity and isotropy of 3D spatial slices (at each fixed time \(t\)).</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <p><strong>Maximally symmetric 3-spaces:</strong> A homogeneous and isotropic 3D space must be a space of constant curvature. There are only three possibilities: positive (sphere \(S^3\)), zero (flat \(\mathbb{R}^3\)), or negative (hyperbolic \(H^3\)).</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <p><strong>Constant curvature metrics:</strong> The metric on a 3-space of constant curvature \(K\) can be written as:</p>
+              $$ dl^2 = \frac{dr^2}{1 - Kr^2} + r^2 d\Omega^2 $$
+              <p>where \(d\Omega^2 = d\theta^2 + \sin^2\theta \, d\varphi^2\). By rescaling \(r\) and absorbing the magnitude of \(K\) into \(a(t)\), we can set \(K = k = +1, 0, -1\).</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <p><strong>Add time:</strong> Cosmic time is chosen so that spatial slices at constant \(t\) are homogeneous. The full 4D metric is then:</p>
+              $$ ds^2 = -c^2 dt^2 + a^2(t) \left[ \frac{dr^2}{1-kr^2} + r^2 d\Omega^2 \right] $$
+              <p>The cross-terms \(dt \, dr\), etc., vanish because of isotropy (otherwise there would be a preferred spatial direction).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔄</span> Alternative Form (with χ)</h3>
+      <p>Substituting \(r = S_k(\chi)\) where \(\chi\) is the comoving radial distance, the metric becomes:</p>
+      $$ ds^2 = -c^2 dt^2 + a^2(t) \left[ d\chi^2 + S_k^2(\chi) \, d\Omega^2 \right] $$
+      <p>where:</p>
+      $$ S_k(\chi) = \begin{cases} \sin \chi & k = +1 \\ \chi & k = 0 \\ \sinh \chi & k = -1 \end{cases} $$
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        You MUST be able to write down the RW metric from memory. Know what each term means. 
+        Also know the alternative \(\chi\)-form. A common question is: <em>"Show that the RW metric reduces to flat Minkowski spacetime when \(a=1\) and \(k=0\)."</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 8: FRIEDMANN EQUATIONS ==================== -->
+  <section class="topic-section" id="friedmann">
+    <div class="section-label"><span class="label-line"></span> Topic 08</div>
+    <h2 class="section-title">Friedmann-Robertson-Walker Dynamics</h2>
+    <p class="section-subtitle">
+      Plugging the RW metric into Einstein's field equations gives us the Friedmann equations — the equations of motion for the universe.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">⚙️</span> Setting Up</h3>
+      <p>We model the contents of the universe as a <strong>perfect fluid</strong> with:</p>
+      <ul>
+        <li>Energy density \(\rho(t)\) (in units where we include the \(c^2\): total energy density)</li>
+        <li>Pressure \(p(t)\)</li>
+        <li>Equation of state: \(p = \omega \rho c^2\), where \(\omega\) is a constant for each type of matter/energy.</li>
+      </ul>
+      <p>
+        Substituting the RW metric and the perfect fluid stress-energy tensor \(T^{\mu\nu}\) into Einstein's equations 
+        \(G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}\), we obtain the two Friedmann equations.
+      </p>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">First Friedmann Equation (from the 00-component)</div>
+      $$ \left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{kc^2}{a^2} $$
+      <p>
+        This is the <strong>energy equation</strong>. It relates the expansion rate \(H^2 = (\dot{a}/a)^2\) to the 
+        energy density \(\rho\) and curvature \(k\). The LHS is kinetic energy of expansion; the RHS is gravitational energy + curvature.
+      </p>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">Second Friedmann Equation (Acceleration Equation)</div>
+      $$ \frac{\ddot{a}}{a} = -\frac{4\pi G}{3}\left(\rho + \frac{3p}{c^2}\right) $$
+      <p>
+        This tells us whether the expansion is accelerating (\(\ddot{a} > 0\)) or decelerating (\(\ddot{a} < 0\)). 
+        Note the crucial factor: <strong>both density AND pressure contribute to gravity</strong> in GR. 
+        Pressure is a source of gravity! For \(p > 0\), gravity decelerates expansion. For \(p < 0\) (dark energy!), gravity accelerates it.
+      </p>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">Fluid (Continuity) Equation</div>
+      $$ \dot{\rho} + 3\frac{\dot{a}}{a}\left(\rho + \frac{p}{c^2}\right) = 0 $$
+      <p>
+        This is the energy conservation equation. It says: as the universe expands, the energy density decreases 
+        because (1) the volume increases (dilution) and (2) pressure does work (\(p \, dV\) work). 
+        Note: only two of the three equations are independent — any one can be derived from the other two.
+      </p>
+    </div>
+
+    <div class="derivation">
+      <div class="derivation-header">
+        <h4>📝 Newtonian Analogy for the First Friedmann Equation</h4>
+        <span class="derivation-toggle">▼</span>
+      </div>
+      <div class="derivation-body">
+        <div class="derivation-body-inner">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-content">
+              <p>Consider a thin shell of mass \(m\) at the surface of a uniform sphere of radius \(R = a(t) \cdot r_0\) and density \(\rho\).</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-content">
+              <p>Mass enclosed: \(M = \frac{4}{3}\pi R^3 \rho = \frac{4}{3}\pi a^3 r_0^3 \rho\)</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-content">
+              <p>Energy conservation: \(\frac{1}{2}m\dot{R}^2 - \frac{GmM}{R} = E\) (total energy = const)</p>
+              <p>Substitute \(R = a \cdot r_0\), so \(\dot{R} = \dot{a} \cdot r_0\):</p>
+              $$ \frac{1}{2}m\dot{a}^2 r_0^2 - \frac{Gm}{a r_0}\cdot\frac{4}{3}\pi a^3 r_0^3 \rho = E $$
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-content">
+              <p>Dividing by \(\frac{1}{2}m a^2 r_0^2\) and identifying \(E \propto -kc^2\):</p>
+              $$ \left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi G \rho}{3} - \frac{kc^2}{a^2} $$
+              <p>This is exactly the first Friedmann equation! The Newtonian analogy gives the correct result (the full GR derivation confirms it and also gives the acceleration equation with the pressure term).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📊</span> Critical Density & Density Parameter</h3>
+      <p>Setting \(k = 0\) in the first Friedmann equation defines the <strong>critical density</strong>:</p>
+      $$ \rho_c = \frac{3H^2}{8\pi G} $$
+      <p>The <strong>density parameter</strong>:</p>
+      $$ \Omega = \frac{\rho}{\rho_c} $$
+      <p>Then the first Friedmann equation becomes:</p>
+      $$ 1 - \Omega = -\frac{kc^2}{a^2 H^2} $$
+      <ul>
+        <li>\(\Omega > 1 \Rightarrow k = +1\) (closed)</li>
+        <li>\(\Omega = 1 \Rightarrow k = 0\) (flat)</li>
+        <li>\(\Omega < 1 \Rightarrow k = -1\) (open)</li>
+      </ul>
+      <p>Current value: \(\rho_{c,0} \approx 9.5 \times 10^{-27} \; \text{kg/m}^3 \approx 5.6\) protons per cubic metre.</p>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        You MUST memorize all three equations. Know how to derive the fluid equation from the first two Friedmann equations 
+        (or vice versa). Also know the Newtonian derivation of the first Friedmann equation — it's a common exam derivation.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 9: SOLUTIONS ==================== -->
+  <section class="topic-section" id="solutions">
+    <div class="section-label"><span class="label-line"></span> Topic 09</div>
+    <h2 class="section-title">Solutions for ω = −1, 0, 1/3</h2>
+    <p class="section-subtitle">
+      Using the equation of state \(p = \omega \rho c^2\), we can solve the Friedmann equations for three physically 
+      important cases: matter, radiation, and dark energy (cosmological constant).
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📐</span> General Method</h3>
+      <p>For any constant \(\omega\), the fluid equation gives:</p>
+      $$ \dot{\rho} + 3\frac{\dot{a}}{a}\rho(1 + \omega) = 0 $$
+      <p>This is separable. Integrating:</p>
+    </div>
+
+    <div class="equation-box">
+      <div class="eq-label">Density Evolution (General)</div>
+      $$ \rho \propto a^{-3(1+\omega)} $$
+      <p>This powerful result tells us how each component dilutes as the universe expands.</p>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <!-- ω = 0: Matter -->
+    <div class="content-card" style="border-left: 4px solid var(--accent-blue);">
+      <h3><span class="card-icon">🧱</span> Case 1: Matter (Dust) — ω = 0</h3>
+      <p>
+        <strong>Equation of state:</strong> \(p = 0\). Pressureless matter — includes non-relativistic particles (baryons, cold dark matter).
+      </p>
+
+      <div class="equation-box">
+        <div class="eq-label">Density Evolution</div>
+        $$ \rho_m \propto a^{-3} $$
+        <p>Density drops as volume increases: \(V \propto a^3\), and energy per particle is constant (non-relativistic).</p>
+      </div>
+
+      <div class="derivation">
+        <div class="derivation-header">
+          <h4>📝 Deriving a(t) for flat matter-dominated universe</h4>
+          <span class="derivation-toggle">▼</span>
+        </div>
+        <div class="derivation-body">
+          <div class="derivation-body-inner">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div class="step-content">
+                <p>For \(k = 0\), the first Friedmann equation: \(\dot{a}^2 = \frac{8\pi G}{3}\rho_0 a_0^3 \cdot a^{-1}\) (using \(\rho a^3 = \text{const}\)).</p>
+                $$ \dot{a}^2 = \frac{C}{a} \quad \text{where } C = \frac{8\pi G \rho_0}{3} $$
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div class="step-content">
+                <p>This gives \(\dot{a} = C^{1/2} a^{-1/2}\), i.e., \(a^{1/2} da = C^{1/2} dt\).</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div class="step-content">
+                <p>Integrating: \(\frac{2}{3} a^{3/2} = C^{1/2} t\), giving:</p>
+                $$ a(t) \propto t^{2/3} $$
+                <p>This is the <strong>Einstein–de Sitter model</strong>. The universe expands but decelerates (\(\ddot{a} < 0\)).</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">4</span>
+              <div class="step-content">
+                <p>The Hubble parameter: \(H = \dot{a}/a = \frac{2}{3t}\), so the age of a flat matter-dominated universe is \(t = \frac{2}{3H}\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <!-- ω = 1/3: Radiation -->
+    <div class="content-card" style="border-left: 4px solid var(--accent-gold);">
+      <h3><span class="card-icon">☀️</span> Case 2: Radiation — ω = 1/3</h3>
+      <p>
+        <strong>Equation of state:</strong> \(p = \frac{1}{3}\rho c^2\). Relativistic particles — photons and neutrinos (early universe).
+      </p>
+
+      <div class="equation-box">
+        <div class="eq-label">Density Evolution</div>
+        $$ \rho_r \propto a^{-4} $$
+        <p>
+          Density drops as \(a^{-4}\) — an extra factor of \(a^{-1}\) compared to matter. This is because radiation 
+          suffers both dilution (\(a^{-3}\)) AND redshift (\(a^{-1}\) — each photon loses energy as its wavelength stretches).
+        </p>
+      </div>
+
+      <div class="derivation">
+        <div class="derivation-header">
+          <h4>📝 Deriving a(t) for flat radiation-dominated universe</h4>
+          <span class="derivation-toggle">▼</span>
+        </div>
+        <div class="derivation-body">
+          <div class="derivation-body-inner">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div class="step-content">
+                <p>For \(k=0\): \(\dot{a}^2 = \frac{8\pi G}{3}\rho_0 a^{-2}\), using \(\rho \propto a^{-4}\).</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div class="step-content">
+                <p>\(\dot{a} \propto a^{-1}\), i.e., \(a \, da \propto dt\). Integrating: \(a^2 \propto t\).</p>
+                $$ a(t) \propto t^{1/2} $$
+                <p>Expansion is slower than the matter case. \(H = 1/(2t)\), age = \(1/(2H)\).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <!-- ω = -1: Cosmological Constant -->
+    <div class="content-card" style="border-left: 4px solid var(--accent-pink);">
+      <h3><span class="card-icon">⚡</span> Case 3: Cosmological Constant (Dark Energy) — ω = −1</h3>
+      <p>
+        <strong>Equation of state:</strong> \(p = -\rho c^2\). This represents the <strong>cosmological constant</strong> \(\Lambda\), 
+        or more generally, dark energy — a uniform energy density that doesn't dilute.
+      </p>
+
+      <div class="equation-box">
+        <div class="eq-label">Density Evolution</div>
+        $$ \rho_\Lambda = \text{constant} $$
+        <p>
+          Since \(\rho \propto a^{-3(1+\omega)} = a^{-3(1-1)} = a^0 = \text{const}\), the energy density of dark energy 
+          doesn't change as the universe expands! As space stretches, new dark energy appears to fill it.
+        </p>
+      </div>
+
+      <div class="derivation">
+        <div class="derivation-header">
+          <h4>📝 Deriving a(t) — de Sitter expansion</h4>
+          <span class="derivation-toggle">▼</span>
+        </div>
+        <div class="derivation-body">
+          <div class="derivation-body-inner">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div class="step-content">
+                <p>For \(k=0\) and \(\rho = \text{const}\): \(H^2 = \frac{8\pi G \rho_\Lambda}{3} = \text{const}\).</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div class="step-content">
+                <p>So \(H = \dot{a}/a = \text{const}\), meaning \(\dot{a} = Ha\). This is a simple ODE with solution:</p>
+                $$ a(t) \propto e^{Ht} $$
+                <p>This is <strong>exponential (de Sitter) expansion</strong> — the universe doubles in size in every fixed time interval \(\Delta t = \ln 2 / H\).</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div class="step-content">
+                <p>The acceleration equation gives \(\ddot{a}/a = -\frac{4\pi G}{3}(\rho - 2\rho) = +\frac{4\pi G \rho}{3} > 0\). 
+                The expansion is <strong>accelerating</strong>! Negative pressure drives acceleration.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <!-- Summary Table -->
+    <div class="content-card">
+      <h3><span class="card-icon">📋</span> Summary Comparison</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>ω</th>
+            <th>ρ(a)</th>
+            <th>a(t) (flat, k=0)</th>
+            <th>H(t)</th>
+            <th>Deceleration?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Radiation</td>
+            <td>1/3</td>
+            <td>\(\propto a^{-4}\)</td>
+            <td>\(\propto t^{1/2}\)</td>
+            <td>\(1/(2t)\)</td>
+            <td>Yes (\(\ddot{a} < 0\))</td>
+          </tr>
+          <tr>
+            <td>Matter (Dust)</td>
+            <td>0</td>
+            <td>\(\propto a^{-3}\)</td>
+            <td>\(\propto t^{2/3}\)</td>
+            <td>\(2/(3t)\)</td>
+            <td>Yes (\(\ddot{a} < 0\))</td>
+          </tr>
+          <tr>
+            <td>Dark Energy (Λ)</td>
+            <td>−1</td>
+            <td>const</td>
+            <td>\(\propto e^{Ht}\)</td>
+            <td>const</td>
+            <td>No — accelerating!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Physical Intuition</div>
+      <p>
+        In the general case \(a(t) \propto t^{2/[3(1+\omega)]}\): the larger \(\omega\), the slower the expansion. 
+        Radiation (\(\omega = 1/3\)) → \(t^{1/2}\); matter (\(\omega = 0\)) → \(t^{2/3}\). 
+        Dark energy (\(\omega = -1\)) is special — it breaks the power-law pattern and gives exponential growth.
+      </p>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        You <strong>will</strong> be asked to derive \(a(t)\) for at least one of these cases. Practice the full derivation: 
+        start from \(p = \omega\rho c^2\) → fluid equation → \(\rho(a)\) → substitute into Friedmann equation → solve the ODE for \(a(t)\). 
+        Know the summary table by heart.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 10: CLOSED, OPEN, FLAT ==================== -->
+  <section class="topic-section" id="geometry">
+    <div class="section-label"><span class="label-line"></span> Topic 10</div>
+    <h2 class="section-title">Closed, Open & Flat Universes</h2>
+    <p class="section-subtitle">
+      The curvature parameter k — or equivalently, the density parameter Ω — determines 
+      both the geometry of space and the ultimate fate of the universe.
+    </p>
+
+    <!-- Curvature Canvas -->
+    <div class="animation-container">
+      <canvas id="curvatureCanvas"></canvas>
+      <div class="animation-controls">
+        <button class="anim-btn curvature-btn" data-k="-1">k = −1 (Open)</button>
+        <button class="anim-btn curvature-btn active" data-k="0">k = 0 (Flat)</button>
+        <button class="anim-btn curvature-btn" data-k="1">k = +1 (Closed)</button>
+        <span class="anim-label">Click to see different spatial geometries</span>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="mini-card" style="border-top: 3px solid var(--accent-pink);">
+        <div class="mc-icon">🔴</div>
+        <h4>Closed (k = +1, Ω > 1)</h4>
+        <p><strong>Geometry:</strong> Spherical. Parallel lines converge. Triangle angles sum to > 180°.</p>
+        <p><strong>Volume:</strong> Finite (like the surface of a 3-sphere).</p>
+        <p><strong>Fate (matter-only):</strong> Expands to a maximum \(a_{\max}\), then recollapses → "Big Crunch".</p>
+        <p>\(\rho > \rho_c\): gravity wins.</p>
+      </div>
+      <div class="mini-card" style="border-top: 3px solid var(--accent-cyan);">
+        <div class="mc-icon">🟢</div>
+        <h4>Flat (k = 0, Ω = 1)</h4>
+        <p><strong>Geometry:</strong> Euclidean. Parallel lines stay parallel. Triangle angles sum to exactly 180°.</p>
+        <p><strong>Volume:</strong> Infinite.</p>
+        <p><strong>Fate:</strong> Expands forever, but the expansion rate → 0 asymptotically. \(a \propto t^{2/3}\).</p>
+        <p>\(\rho = \rho_c\): borderline case.</p>
+      </div>
+      <div class="mini-card" style="border-top: 3px solid var(--accent-blue);">
+        <div class="mc-icon">🔵</div>
+        <h4>Open (k = −1, Ω < 1)</h4>
+        <p><strong>Geometry:</strong> Hyperbolic. Parallel lines diverge. Triangle angles sum to < 180°.</p>
+        <p><strong>Volume:</strong> Infinite.</p>
+        <p><strong>Fate:</strong> Expands forever, with the expansion rate approaching a nonzero constant.</p>
+        <p>\(\rho < \rho_c\): curvature (kinetic energy) wins.</p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔍</span> Connecting Ω and k</h3>
+      <p>From the first Friedmann equation:</p>
+      $$ \Omega - 1 = \frac{kc^2}{a^2 H^2} $$
+      <p>This directly links the density parameter to curvature:</p>
+      <ul>
+        <li>\(\Omega > 1 \Leftrightarrow k = +1\) (positive curvature → closed)</li>
+        <li>\(\Omega = 1 \Leftrightarrow k = 0\) (zero curvature → flat)</li>
+        <li>\(\Omega < 1 \Leftrightarrow k = -1\) (negative curvature → open)</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🌍</span> What Do Observations Say?</h3>
+      <p>
+        The CMB measurements (Planck 2018) give: \(\Omega_{\text{total}} = 1.0007 \pm 0.0019\). 
+        The universe is <strong>extremely close to flat</strong> — consistent with \(k = 0\).
+      </p>
+      <p>Composition today (in terms of Ω):</p>
+      <ul>
+        <li>\(\Omega_m \approx 0.315\) (total matter = baryons + dark matter)</li>
+        <li>\(\Omega_\Lambda \approx 0.685\) (dark energy / cosmological constant)</li>
+        <li>\(\Omega_r \approx 9 \times 10^{-5}\) (radiation — negligible today)</li>
+        <li>\(\Omega_{\text{total}} = \Omega_m + \Omega_\Lambda + \Omega_r \approx 1.000\)</li>
+      </ul>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">With Dark Energy, the Fate Changes!</div>
+      <p>
+        The simple "closed → recollapse" picture only applies to a <strong>matter-only</strong> universe. 
+        With a cosmological constant (\(\Lambda > 0\)), even a closed universe (\(k = +1\)) can expand forever — 
+        because dark energy eventually dominates and drives accelerated expansion regardless of curvature. 
+        Our universe is flat AND accelerating — it will expand forever, with exponentially increasing scale factor.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 11: CMBR ==================== -->
+  <section class="topic-section" id="cmbr">
+    <div class="section-label"><span class="label-line"></span> Topic 11</div>
+    <h2 class="section-title">Cosmic Microwave Background Radiation</h2>
+    <p class="section-subtitle">
+      The CMBR is the oldest light in the universe — a thermal relic from the moment atoms first formed, 
+      380,000 years after the Big Bang. It is the single most powerful piece of evidence for the Big Bang theory.
+    </p>
+
+    <!-- CMB Canvas -->
+    <div class="animation-container">
+      <canvas id="cmbCanvas"></canvas>
+      <div class="animation-controls">
+        <span class="anim-label">Temperature fluctuations: ΔT/T ~ 10⁻⁵ (greatly exaggerated colours)</span>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">📻</span> Discovery & Properties</h3>
+      <ul>
+        <li><strong>Predicted</strong> by George Gamow, Ralph Alpher & Robert Herman (1948) as a remnant of the hot Big Bang.</li>
+        <li><strong>Discovered accidentally</strong> by Arno Penzias & Robert Wilson (1965) at Bell Labs — they detected a persistent excess noise at 7.35 cm wavelength (4080 MHz), corresponding to ~3.5 K. Nobel Prize 1978.</li>
+        <li><strong>Spectrum:</strong> Nearly perfect <strong>blackbody</strong> at \(T_0 = 2.7255 \pm 0.0006 \; \text{K}\). The COBE/FIRAS measurement (1990) confirmed this is the most perfect blackbody spectrum ever measured in nature.</li>
+        <li><strong>Peak wavelength:</strong> ~1.1 mm (microwave region), from Wien's law: \(\lambda_{\max} = b/T\).</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🔥</span> Origin: Recombination & Decoupling</h3>
+      <p>
+        In the early universe, the temperature was so high that all matter existed as a <strong>plasma</strong> (ionized hydrogen and helium). 
+        Photons were constantly scattered by free electrons via Thomson scattering — the universe was <strong>opaque</strong>.
+      </p>
+      <p>At \(z \approx 1100\) (\(t \approx 380{,}000\) years, \(T \approx 3000\) K):</p>
+      <ul>
+        <li><strong>Recombination:</strong> The universe cooled enough for electrons to combine with protons to form neutral hydrogen atoms: \(p + e^- \to H + \gamma\).</li>
+        <li><strong>Decoupling:</strong> With no more free electrons to scatter off, photons streamed freely through space → <strong>the universe became transparent</strong>.</li>
+        <li>These photons have been traveling ever since, now redshifted by a factor of ~1100 from ~3000 K down to 2.725 K.</li>
+      </ul>
+
+      <div class="equation-box">
+        <div class="eq-label">Temperature Scaling</div>
+        $$ T(z) = T_0 (1 + z) $$
+        <p>
+          The CMB temperature scales linearly with \((1+z)\). At decoupling (\(z \approx 1100\)): \(T \approx 2.725 \times 1100 \approx 3000\) K. ✓
+        </p>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🌊</span> Anisotropies</h3>
+      <p>The CMB is remarkably uniform, but tiny fluctuations exist at the level of \(\Delta T / T \sim 10^{-5}\):</p>
+      <ul>
+        <li><strong>Dipole anisotropy</strong> (~3.4 mK): Caused by our motion relative to the CMB rest frame. The Solar System moves at ~370 km/s toward the constellation Leo. This is NOT cosmological.</li>
+        <li><strong>Primary anisotropies:</strong> The tiny fluctuations (after subtracting the dipole) — these are the <strong>seeds of structure formation</strong>. Regions slightly denser than average → slightly hotter on the CMB. These grew via gravitational instability into the galaxies and clusters we see today.</li>
+      </ul>
+      <p>
+        Missions that mapped the CMB with increasing precision: <strong>COBE</strong> (1989) → <strong>WMAP</strong> (2001) → <strong>Planck</strong> (2009). 
+        The angular power spectrum of CMB anisotropies encodes a wealth of cosmological parameters (\(H_0, \Omega_m, \Omega_\Lambda, \Omega_b,\) etc.).
+      </p>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        Key facts to know: (1) \(T_0 = 2.725\) K, (2) \(z_{\text{decoupling}} \approx 1100\), (3) \(T_{\text{decoupling}} \approx 3000\) K, 
+        (4) the spectrum is a perfect blackbody, (5) anisotropies are \(\sim 10^{-5}\). Also explain <strong>why</strong> the photons decoupled (formation of neutral atoms → no free electrons → no Thomson scattering).
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== TOPIC 12: PROBLEMS & INFLATION ==================== -->
+  <section class="topic-section" id="problems">
+    <div class="section-label"><span class="label-line"></span> Topic 12</div>
+    <h2 class="section-title">Problems of Standard Cosmology, Inflation & Accelerated Expansion</h2>
+    <p class="section-subtitle">
+      The standard Big Bang model has stunning successes — but also deep puzzles. 
+      Inflation elegantly resolves them. And in 1998, we discovered the universe's expansion is accelerating.
+    </p>
+
+    <div class="content-card">
+      <h3><span class="card-icon">⚠️</span> Problems of the Standard Big Bang</h3>
+
+      <div class="card-grid">
+        <div class="mini-card" style="border-left: 3px solid var(--accent-red);">
+          <h4>🔲 Horizon Problem</h4>
+          <p>
+            The CMB is uniform to \(10^{-5}\) across the sky. But regions on opposite sides of the sky are separated by ~90 billion light-years — 
+            they were never in <strong>causal contact</strong> in the standard model. 
+            How did they "agree" on the same temperature?
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">
+            Particle horizon at decoupling subtends only ~2° on the sky. Regions beyond this had no way to exchange information.
+          </p>
+        </div>
+        <div class="mini-card" style="border-left: 3px solid var(--accent-gold);">
+          <h4>⚖️ Flatness Problem</h4>
+          <p>
+            Today \(\Omega \approx 1.000\). But \(\Omega = 1\) is an <strong>unstable</strong> equilibrium — any deviation grows with time. 
+            For \(\Omega_0 = 1.000\) today, at the Planck time \(\Omega\) had to equal 1 to within \(10^{-60}\)! 
+            Why such extreme fine-tuning?
+          </p>
+          <p style="color: var(--text-muted); font-size: 0.85rem;">
+            From Friedmann: \(|\Omega - 1| \propto a^{2}\) in radiation era, so any deviation from 1 grows rapidly.
+          </p>
+        </div>
+        <div class="mini-card" style="border-left: 3px solid var(--accent-purple);">
+          <h4>🧲 Monopole Problem</h4>
+          <p>
+            Grand Unified Theories (GUTs) predict that <strong>magnetic monopoles</strong> should have been produced copiously 
+            in the very early universe (at the GUT phase transition, \(T \sim 10^{28}\) K). 
+            None have ever been observed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">💨</span> Inflation: The Solution</h3>
+      <p>
+        <strong>Alan Guth (1981)</strong> proposed that the very early universe underwent a brief period of extraordinarily 
+        rapid, exponential expansion called <strong>cosmic inflation</strong>.
+      </p>
+      <ul>
+        <li><strong>When:</strong> \(t \sim 10^{-36}\) to \(10^{-32}\) seconds after the Big Bang.</li>
+        <li><strong>How much:</strong> The universe expanded by a factor of at least \(e^{60} \approx 10^{26}\) in this tiny fraction of a second.</li>
+        <li><strong>Driven by:</strong> A scalar field called the <strong>inflaton</strong> (\(\phi\)), with equation of state \(\omega \approx -1\) (like a cosmological constant).</li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">✅</span> How Inflation Solves the Problems</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Problem</th><th>How Inflation Solves It</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Horizon</strong></td>
+            <td>Before inflation, the entire observable universe was within a single causally connected region. Inflation stretched this tiny, thermalized patch to enormous size — so everything we see was once in thermal equilibrium.</td>
+          </tr>
+          <tr>
+            <td><strong>Flatness</strong></td>
+            <td>During inflation, \(|\Omega - 1| \propto e^{-2Ht}\) → curvature is driven exponentially to zero. Inflation takes any initial curvature and flattens it, like inflating a balloon until the surface looks flat.</td>
+          </tr>
+          <tr>
+            <td><strong>Monopole</strong></td>
+            <td>Monopoles were produced before inflation. The exponential expansion diluted their density to essentially zero — perhaps one monopole in the entire observable universe.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🎁</span> Bonus: Seeds of Structure</h3>
+      <p>
+        Inflation also explains the origin of the CMB anisotropies and the large-scale structure of the universe. 
+        <strong>Quantum fluctuations</strong> in the inflaton field, normally microscopic, were stretched to cosmic scales by the expansion. 
+        These became the <strong>primordial density perturbations</strong> that later grew (via gravitational instability) 
+        into galaxies, clusters, and the cosmic web.
+      </p>
+      <p>
+        Inflation predicts these perturbations should be <strong>nearly scale-invariant</strong> (almost the same amplitude on all scales) — 
+        which matches CMB observations perfectly.
+      </p>
+    </div>
+
+    <div class="topic-divider"></div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🚀</span> The Present Accelerated Expansion</h3>
+      <p>
+        In <strong>1998</strong>, two teams — the <strong>Supernova Cosmology Project</strong> (Perlmutter) and the 
+        <strong>High-z Supernova Search Team</strong> (Riess, Schmidt) — independently discovered that 
+        <strong>the expansion of the universe is accelerating</strong>. Nobel Prize 2011.
+      </p>
+      <p>
+        By measuring the distances to Type Ia supernovae (standard candles) at high redshift, they found that distant supernovae 
+        are <strong>fainter than expected</strong> — meaning they are farther away than a decelerating universe would predict. 
+        The expansion has been speeding up for the past ~5 billion years.
+      </p>
+    </div>
+
+    <div class="content-card">
+      <h3><span class="card-icon">🌑</span> Dark Energy & the ΛCDM Model</h3>
+      <p>
+        The accelerated expansion requires a component with <strong>negative pressure</strong> (\(\omega < -1/3\)). 
+        The simplest explanation is Einstein's <strong>cosmological constant</strong> \(\Lambda\) (\(\omega = -1\)):
+      </p>
+      $$ \rho_\Lambda = \frac{\Lambda c^2}{8\pi G} = \text{const} \approx 6 \times 10^{-27} \; \text{kg/m}^3 $$
+      <p>
+        The standard model of cosmology is the <strong>ΛCDM model</strong> (Lambda-Cold Dark Matter):
+      </p>
+      <ul>
+        <li><strong>Λ</strong> = cosmological constant (dark energy), ~68% of the energy budget.</li>
+        <li><strong>CDM</strong> = cold dark matter, ~27%.</li>
+        <li>Baryonic matter ~5%.</li>
+        <li>Radiation ~0.01% (negligible today).</li>
+      </ul>
+      <p>
+        From the acceleration equation, expansion accelerates when \(\rho + 3p/c^2 < 0\), i.e., when \(\omega < -1/3\). 
+        For \(\Lambda\) (\(\omega = -1\)): \(\rho + 3p/c^2 = \rho - 3\rho = -2\rho < 0\). ✓
+      </p>
+    </div>
+
+    <div class="summary-box">
+      <h3>📌 Complete Summary of the Universe's History</h3>
+      <ul>
+        <li><strong>Very early universe:</strong> Inflation (exponential expansion driven by inflaton field, \(\omega \approx -1\)).</li>
+        <li><strong>Radiation era</strong> (\(t < 50{,}000\) yr): Radiation dominates. \(a \propto t^{1/2}\). \(\rho_r \propto a^{-4}\).</li>
+        <li><strong>Matter era</strong> (\(50{,}000\) yr \(< t < 10\) Gyr): Matter dominates. \(a \propto t^{2/3}\). \(\rho_m \propto a^{-3}\).</li>
+        <li><strong>Dark energy era</strong> (\(t > 10\) Gyr, present): Dark energy dominates. \(a \propto e^{Ht}\). \(\rho_\Lambda = \text{const}\). Accelerating expansion.</li>
+        <li>Transition from deceleration to acceleration occurred at \(z \approx 0.7\) (~5 Gyr ago).</li>
+      </ul>
+    </div>
+
+    <div class="exam-tip">
+      <div class="tip-title">Exam Tip</div>
+      <p>
+        This topic is an exam favourite. Be prepared to: (1) State the three problems clearly, (2) Explain how inflation solves each one, 
+        (3) Describe the observational evidence for accelerated expansion (Type Ia SNe), (4) Know the condition for acceleration: \(\omega < -1/3\) 
+        from the acceleration equation. The ΛCDM model composition (68/27/5) is a must-know.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---- FOOTER ---- -->
+  <footer class="footer">
+    <p>🌌 Cosmology Study Guide — Built for exam success</p>
+    <p>MSc Physics • All equations, derivations, and explanations in one place</p>
+    <p style="margin-top: 12px; color: var(--text-muted);">Scroll to the top to review • Click sidebar topics to navigate • Expand derivations to study proofs</p>
+  </footer>
+
+</div>
+
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- KaTeX -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<!-- App JS -->
+<script src="app.js"></script>
+</body>
+</html>
